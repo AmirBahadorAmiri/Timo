@@ -1,4 +1,4 @@
-// Custom right-click menu shared by applications, folders and tasks.
+// Custom right-click menu shared by applications and tasks.
 var TimoMenu = (function () {
   var el = null;
   var closer = [];

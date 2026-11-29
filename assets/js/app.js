@@ -18,7 +18,7 @@
   });
 
   // ---------- Task manager state ----------
-  var state = { appId: 0, folderId: 0 };
+  var state = { appId: 0 };
   var API = 'api/';
 
   // Sorted client-side on the loaded rows so switching never re-queries the API.
@@ -170,8 +170,8 @@
     confirmBox(a.name).then(function (ok) {
       if (!ok) return;
       fetchJSON(API + 'applications.php?_method=DELETE&id=' + a.id).then(function () {
-        if (state.appId === a.id) { state.appId = 0; state.folderId = 0; }
-        loadApps(); loadFolders(); loadTasks();
+        if (state.appId === a.id) state.appId = 0;
+        loadApps(); loadTasks();
       });
     });
   }
@@ -215,8 +215,8 @@
         }
 
         dot.onclick = function () {
-          state.appId = a.id; state.folderId = 0;
-          loadApps(); loadFolders(); loadTasks();
+          state.appId = a.id;
+          loadApps(); loadTasks();
         };
         dot.onmouseenter = function (ev) { showTip(a.name, ev); };
         dot.onmousemove = moveTip;
@@ -232,80 +232,6 @@
         ul.appendChild(li);
       });
       $('appEmpty').style.display = rows.length ? 'none' : '';
-    });
-  }
-
-  // ---------- Folders ----------
-  function editFolder(f) {
-    openModal({
-      title: t('rename_folder'),
-      submitText: t('save'),
-      fields: [{ name: 'name', label: t('name'), type: 'text', required: true, placeholder: t('folder_name_ph'), value: f.name }]
-    }).then(function (fd) {
-      if (!fd) return null;
-      return fetchJSON(API + 'folders.php?_method=PATCH&id=' + f.id, { method: 'POST', body: fd });
-    }).then(function (res) { if (res && res.ok) loadFolders(); });
-  }
-
-  function deleteFolder(f) {
-    confirmBox(f.name).then(function (ok) {
-      if (!ok) return;
-      fetchJSON(API + 'folders.php?_method=DELETE&id=' + f.id).then(function () {
-        if (state.folderId === f.id) state.folderId = 0;
-        loadFolders(); loadTasks();
-      });
-    });
-  }
-
-  function folderMenu(f) {
-    return [
-      { icon: '✏️', label: t('rename_folder'), onSelect: function () { editFolder(f); } },
-      '-',
-      { icon: '🗑️', label: t('delete_folder'), danger: true, onSelect: function () { deleteFolder(f); } }
-    ];
-  }
-
-  function loadFolders() {
-    if (!state.appId) {
-      $('folderList').innerHTML = '';
-      $('folderEmpty').style.display = '';
-      return;
-    }
-    fetchJSON(API + 'folders.php?application_id=' + state.appId).then(function (res) {
-      var rows = res.data || [];
-      var ul = $('folderList');
-      ul.innerHTML = '';
-      rows.forEach(function (f) {
-        var li = document.createElement('li');
-        li.className = 'item' + (f.id === state.folderId ? ' active' : '');
-
-        var ico = document.createElement('span');
-        ico.textContent = '📁';
-        var span = document.createElement('span');
-        span.className = 'label';
-        span.textContent = f.name;
-
-        var more = document.createElement('button');
-        more.className = 'icon-btn';
-        more.type = 'button';
-        more.textContent = '⋯';
-        more.onclick = function (ev) {
-          ev.stopPropagation();
-          var r = more.getBoundingClientRect();
-          TimoMenu.open(r.left, r.bottom + 6, folderMenu(f));
-        };
-
-        li.appendChild(ico);
-        li.appendChild(span);
-        li.appendChild(more);
-        li.onclick = function () { state.folderId = f.id; loadFolders(); loadTasks(); };
-        li.oncontextmenu = function (ev) {
-          ev.preventDefault();
-          TimoMenu.open(ev.clientX, ev.clientY, folderMenu(f));
-        };
-        ul.appendChild(li);
-      });
-      $('folderEmpty').style.display = rows.length ? 'none' : '';
     });
   }
 
@@ -334,11 +260,11 @@
   }
 
   function addTask() {
-    if (!state.folderId) { alert(t('empty_tasks')); return; }
+    if (!state.appId) { alert(t('empty_tasks')); return; }
     openModal({ title: t('new_task'), submitText: t('add'), fields: taskFormFields(null) })
       .then(function (fd) {
         if (!fd) return null;
-        fd.append('folder_id', state.folderId);
+        fd.append('application_id', state.appId);
         return fetchJSON(API + 'tasks.php', { method: 'POST', body: fd });
       })
       .then(function (res) { if (res && res.ok) loadTasks(); });
@@ -379,11 +305,11 @@
   }
 
   function loadTasks() {
-    if (!state.folderId) {
+    if (!state.appId) {
       renderEmptyList('taskList', 'taskEmpty', 'taskCount');
       return;
     }
-    fetchJSON(API + 'tasks.php?folder_id=' + state.folderId).then(function (res) {
+    fetchJSON(API + 'tasks.php?application_id=' + state.appId).then(function (res) {
       var rows = (res.data || []).slice();
       rows.sort(currentSort().cmp);
       var ul = $('taskList');
@@ -448,7 +374,7 @@
           var chev = document.createElement('span');
           chev.className = 'task-chev';
           chev.setAttribute('aria-hidden', 'true');
-          chev.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>';
+          chev.textContent = '⌄';
           li.appendChild(chev);
           li.classList.add('expandable');
           li.onclick = function () {
@@ -531,8 +457,7 @@
       if (res && res.ok) {
         toast(t('import_done'));
         state.appId = 0;
-        state.folderId = 0;
-        loadApps(); loadFolders(); loadTasks();
+        loadApps(); loadTasks();
       }
     });
   }
@@ -548,17 +473,8 @@
     TimoMenu.open(r.left, r.bottom + 6, sortMenu());
   });
 
-  $('folderForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!state.appId) { alert(t('empty_folders')); return; }
-    var form = e.target;
-    var fd = new FormData(form);
-    fd.append('application_id', state.appId);
-    fetchJSON(API + 'folders.php', { method: 'POST', body: fd }).then(function (res) { if (res && res.ok) { form.reset(); loadFolders(); } });
-  });
   $('taskAdd').addEventListener('click', addTask);
 
   loadApps();
-  loadFolders();
   loadTasks();
 })();

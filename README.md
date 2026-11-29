@@ -7,29 +7,29 @@
 </p>
 
 # Timo (تیمو) ⏱
-### A Chrome extension for developer tasks and the Persian calendar
+### A Chrome extension for tasks, Pomodoro and the Persian calendar
 
-**Timo** is a self-contained Chrome extension that replaces the Chrome new tab page with an `Application → Folder → Task` dashboard and a full Persian calendar. Everything runs locally in your browser — no PHP, no database server, no internet connection needed.
+**Timo** is a self-contained Chrome extension that turns the new tab page into an `Application → Task` dashboard with a Pomodoro timer and a full Persian calendar. Everything runs locally in your browser — no PHP, no database server, no internet connection needed.
 
 ---
 
-## 🆕 What's New in v2.0 — Chrome extension
+## 🆕 What's New in v2.0 — Folderless tasks and Pomotroid
 
-This release moves Timo off XAMPP and into Chrome, and replaces the Pomodoro timer with a calendar:
+This release simplifies the dashboard and brings the timer back alongside the calendar:
 
-*   **New tab page:** Manifest V3 `chrome_url_overrides` opens Timo whenever you open a new tab — no build step and no server; all data lives in `localStorage`.
-*   **Persian calendar:** compact Solar Hijri month grid with holidays and religious occasions; the timer and its settings are gone.
-*   **Clock in the header:** the clock and the date are now two matching buttons in the top bar; the old tools sidebar is gone, so the task board uses the full width.
-*   **Floating calendar:** the date button shows only today's date and opens the full calendar as a floating glass popover.
-*   **Two task states:** `doing` was removed; the `✓` button now reliably toggles done and a done title is struck through.
-*   **Toolbar icon:** registered through `action.default_icon` so it renders correctly next to the browser's pinned extensions.
+*   **Folders removed:** tasks belong directly to an application; existing local data is migrated once, and older backups still import.
+*   **Pomotroid is back:** Work/Break timer with a progress ring, start/pause/reset/skip controls, sound and notifications; the minutes are saved in `localStorage`.
+*   **New tab page:** Manifest V3 `chrome_url_overrides` opens Timo on every new tab — no build step and no server.
+*   **Persian calendar:** Solar Hijri month view with holidays, religious occasions and clickable day details.
+*   **Two task states:** `doing` is gone; `✓` toggles done and a done title is struck through.
+*   **Layout:** tasks and the timer share the board; the clock and calendar stay in the tools column.
 
 ---
 
 ## 🌟 Key Features
 
 ### 🗂 Task management
-*   `Application → Folder → Task` hierarchy; deleting a parent cascades to its children.
+*   `Application → Task` hierarchy; deleting an application removes its tasks.
 *   Circular application rail with an optional logo and a gradient first-letter fallback.
 *   One shared dialog for creating and editing tasks: title, description, priority and status.
 
@@ -39,21 +39,23 @@ This release moves Timo off XAMPP and into Chrome, and replaces the Pomodoro tim
 *   Right-click or the `⋯` button opens edit, status and delete actions; `✓` toggles done.
 *   **Done tasks:** the title gets a strike-through, so finished work is easy to scan.
 
+### ⏱ Pomotroid timer
+*   Work (30 min) and Break (10 min) modes with a progress ring and a countdown in the tab title.
+*   Start, pause, reset and skip controls; a chime and a notification mark the end of each session.
+*   **Local settings:** work and break minutes are editable in the card and saved in `localStorage`.
+
 ### 📅 Persian calendar
 *   Solar Hijri month view with Persian numerals, Saturday-first weeks and month navigation.
 *   **Details on click:** pick any day to see its full Solar, Gregorian and Lunar dates and the occasions listed underneath the grid.
-*   **Compact layout:** short weekday labels and small day cells keep the card at 290px, so the details stay visible without scrolling.
 *   Official holidays (Nowruz, Republic Day, Imam Khomeini's passing, Victory of the Revolution, Eid al-Fitr, Eid al-Adha, Eid al-Ghadir, Ashura, Fridays) and national/religious occasions are marked with coloured dots.
 
 ### 🎨 Interface
-*   Mountain wallpaper with a frosted task board and button-style header controls.
-*   Clock and date sit in the top bar; clicking the date opens the calendar as a floating popover.
 *   Bilingual FA/EN with full RTL support and bundled Vazirmatn font.
 *   Light / dark theme with animated colour tokens.
 *   Full browser page as the new tab, with no popup size limit.
 
 ### 💾 Data & backup
-*   JSON export and import that stays compatible with Timo v1 backups, with **merge** and **replace** modes.
+*   JSON export and import with **merge** and **replace** modes; older v1 backups are flattened into their application.
 *   Logos are stored as data URLs inside the same local workspace, so backups keep them too.
 
 ---
@@ -64,8 +66,9 @@ Timo is built with plain web technologies and needs no toolchain:
 
 *   **Language:** Vanilla JavaScript, no build step.
 *   **Architecture:** Chrome Extension Manifest V3 with a new-tab override and a local API adapter.
-*   **Storage:** `localStorage` (`timo.data.v1`) for applications, folders, tasks and logos.
+*   **Storage:** `localStorage` (`timo.data.v1`) for applications, tasks and logos; timer minutes live in `timo_work` / `timo_break`.
 *   **Date math:** Borkowski Solar Hijri conversion plus `Intl` Islamic (Umm al-Qura) for Lunar dates.
+*   **Timer:** Pomotroid in vanilla JS with an SVG ring, Web Audio chime and browser notifications.
 *   **UI:** HTML, native `<dialog>` modals, custom right-click menu, CSS custom properties.
 *   **Design:** Hand-written CSS with `@property` colour tokens and a bundled Vazirmatn font.
 
@@ -86,24 +89,15 @@ No XAMPP, PHP, MySQL or `npm install` step is required.
 
 ---
 
-## 📸 Screenshots
-
-The new tab dashboard with the wallpaper and glass surfaces (Persian UI, RTL):
-
-| 🖥️ New tab dashboard |
-|:---:|
-| <img width="800" alt="Timo new tab dashboard with task board and header controls" src="assets/screenshot/screencapture.png" /> |
-
----
-
 ## 🧭 How to Use
 
 1. Click **+** in the application rail to create an application; you can attach a logo in the same dialog.
-2. Select the application, type a folder name and press **Add**, then click **+ New task** for its tasks.
+2. Select the application and click **+ New task** to add tasks to it — no folders needed.
 3. Use `⋯`, right-click or `✓` on a row to edit, change status or delete; `⇅` changes the sort order.
-4. Click the date button in the header to open the floating calendar, use `‹` / `›` to move between months and **Today** to jump back; click a day to read its dates and occasions, and press `Esc` or click outside to close.
-5. Use **💾** in the header to export a JSON backup or import one back, choosing merge or replace.
-6. `🌙` switches theme and `FA/EN` switches language; every new tab opens this same dashboard.
+4. In Pomotroid, set the Work and Break minutes, then use **Start / Pause / Reset / Skip**; the ring counts down and a chime sounds at the end.
+5. In the calendar, use `‹` / `›` to move between months and **Today** to jump back; click a day to read its dates and occasions below the grid.
+6. Use **💾** in the header to export a JSON backup or import one back, choosing merge or replace.
+7. `🌙` switches theme and `FA/EN` switches language; every new tab opens this same dashboard.
 
 ---
 

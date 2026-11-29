@@ -77,7 +77,6 @@
 }
 
 html[data-theme='light'] {
-  color-scheme: light;
   --bg: #f5f6fa;
   --surface: #ffffff;
   --surface-2: #f0f2f7;
@@ -89,7 +88,6 @@ html[data-theme='light'] {
 }
 
 html[data-theme='dark'] {
-  color-scheme: dark;
   --bg: #0b0e17;
   --surface: #141926;
   --surface-2: #1b2130;
@@ -182,21 +180,20 @@ body::before {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
+  gap: 10px;
   font-weight: 800;
-  font-size: 17px;
+  font-size: 20px;
   letter-spacing: -0.02em;
 }
 .brand .logo {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   border-radius: 11px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
-  font-size: 15px;
+  font-size: 18px;
   box-shadow: 0 6px 16px -4px var(--accent);
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
@@ -210,15 +207,6 @@ body::before {
   font-weight: 500;
   color: var(--text-2);
   letter-spacing: 0;
-}
-.top-clock {
-  font-variant-numeric: tabular-nums;
-}
-.top-clock .clock-time {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0;
-  color: var(--text);
 }
 
 .top-actions {
@@ -254,6 +242,7 @@ body::before {
 .btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 22px -6px var(--accent);
+  filter: brightness(1.06);
 }
 .btn:active {
   transform: translateY(0) scale(0.97);
@@ -288,7 +277,7 @@ body::before {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 330px;
   align-items: stretch;
   gap: 20px;
   padding: 20px;
@@ -317,7 +306,7 @@ body::before {
   flex-direction: column;
 }
 
-/* ---------- Board: circular app rail + folders/tasks ---------- */
+/* ---------- Board: app rail + tasks/timer ---------- */
 .board {
   flex: 1;
   min-height: 0;
@@ -505,11 +494,10 @@ html[dir='rtl'] .rail-item .icon-btn {
 }
 
 /* ---------- Task manager columns ---------- */
-/* The folders column used to cap at 250px; it now takes half of the width freed
-   by narrowing the tools column (30% -> 330px), tasks gets the other half. */
+/* Tasks take the remaining width; the timer column keeps the old folder-column width. */
 .cols2 {
   display: grid;
-  grid-template-columns: minmax(170px, min(calc(15vw + 79px), 40%)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(170px, min(calc(15vw + 79px), 40%));
   gap: 16px;
   align-items: stretch;
   min-height: 0;
@@ -539,10 +527,8 @@ html[dir='rtl'] .rail-item .icon-btn {
   width: 28px;
   height: 28px;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  display: grid;
+  place-items: center;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -741,10 +727,8 @@ html[dir='rtl'] .item.active {
   align-self: flex-start;
   width: 28px;
   height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  display: grid;
+  place-items: center;
   margin-inline-start: 2px;
   border: 0;
   border-radius: 8px;
@@ -828,15 +812,14 @@ html[data-theme='dark'] .badge.done {
   padding: 26px 14px;
   border: 1px dashed var(--border);
   border-radius: var(--radius-sm);
-  color: var(--text);
-  font-weight: 600;
+  color: var(--text-2);
   font-size: 12.5px;
   text-align: center;
   line-height: 1.7;
 }
 .empty .ico {
   font-size: 22px;
-  opacity: 0.9;
+  opacity: 0.65;
 }
 
 /* ---------- Sidebar / widgets ---------- */

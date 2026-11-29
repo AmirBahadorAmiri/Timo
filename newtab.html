@@ -7,17 +7,18 @@
 <link rel="icon" href="icons/icon32.png">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/calendar.css">
-<link rel="stylesheet" href="assets/css/glass.css">
+<link rel="stylesheet" href="assets/css/pomotroid.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <span class="logo">⏱</span>
-    <span>Timo</span>
+    <span>
+      Timo
+      <span class="sub" data-i18n="dashboard"></span>
+    </span>
   </div>
   <div class="top-actions">
-    <span id="clockBox" class="btn ghost top-clock"></span>
-    <button type="button" class="btn ghost cal-trigger" id="calendarBtn" title="" aria-expanded="false"></button>
     <button type="button" class="btn ghost" id="langBtn" title="Language">FA</button>
     <button type="button" class="btn ghost" id="dataBtn" title="Import / Export">💾<span class="lbl"></span></button>
     <button type="button" class="btn ghost icon-btn" id="themeBtn" title="Theme">🌙</button>
@@ -41,22 +42,8 @@
 
       <div class="cols2">
 
-        <div class="col">
-          <h2><span class="dot"></span><span data-i18n="folders"></span></h2>
-          <form id="folderForm" class="row" autocomplete="off">
-            <input name="name" data-i18n-ph="folder_name_ph" required>
-            <button class="btn" type="submit" data-i18n="add"></button>
-          </form>
-          <ul id="folderList" class="list"></ul>
-          <div class="empty" id="folderEmpty"><span class="ico">📁</span><span data-i18n="empty_folders"></span></div>
-        </div>
-
         <div class="col tasks-col">
-          <h2><span class="dot"></span><span data-i18n="tasks"></span><span class="count" id="taskCount">0</span><button type="button" class="sort-btn" id="taskSort" title="" aria-label="">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 1.5v5m0-5L5.8 3.7M8 1.5l2.2 2.2M8 14.5v-5m0 5 2.2-2.2M8 14.5l-2.2-2.2"/>
-            </svg>
-          </button></h2>
+          <h2><span class="dot"></span><span data-i18n="tasks"></span><span class="count" id="taskCount">0</span><button type="button" class="sort-btn" id="taskSort" title="" aria-label="">⇅</button></h2>
           <button type="button" class="btn add-task" id="taskAdd">
             <span aria-hidden="true">+</span><span data-i18n="new_task"></span>
           </button>
@@ -64,12 +51,20 @@
           <div class="empty" id="taskEmpty"><span class="ico">✅</span><span data-i18n="empty_tasks"></span></div>
         </div>
 
+        <div class="col pomo-col">
+          <div id="pomotroid"></div>
+        </div>
+
       </div>
     </div>
   </section>
-</main>
 
-<div id="calendarPop" class="cal-pop" hidden></div>
+  <!-- RIGHT: clock (top) + Persian calendar (bottom) -->
+  <aside class="panel tools-panel">
+    <div id="clockBox" class="card clock-card"></div>
+    <div id="calendar"></div>
+  </aside>
+</main>
 
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/store.js"></script>
@@ -78,5 +73,6 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/widgets.js"></script>
 <script src="assets/js/calendar.js"></script>
+<script src="assets/js/pomotroid.js"></script>
 </body>
 </html>
